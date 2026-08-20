@@ -1,5 +1,6 @@
 package com.ltfullstack.bookservice.command.event;
 
+import com.ltfullstack.bookservice.aspect.TrackBookEvent;
 import com.ltfullstack.bookservice.command.data.Book;
 import com.ltfullstack.bookservice.command.data.BookRepository;
 import com.ltfullstack.commonservice.event.BookRollBackStatusEvent;
@@ -18,6 +19,7 @@ public class BookEventsHandler {
     private BookRepository bookRepository;
 
     @EventHandler
+    @TrackBookEvent(status = "CREATED")
     public void on(BookCreatedEvent event){
         Book book = new Book();
         BeanUtils.copyProperties(event,book);
@@ -25,6 +27,7 @@ public class BookEventsHandler {
     }
 
     @EventHandler
+    @TrackBookEvent(status = "UPDATED")
     public void on(BookUpdatedEvent event){
         Optional<Book> oldBook = bookRepository.findById(event.getId());
         oldBook.ifPresent(book -> {
@@ -37,6 +40,7 @@ public class BookEventsHandler {
     }
 
     @EventHandler
+    @TrackBookEvent(status = "UPDATED")
     public void on(BookUpdateStatusEvent event){
         Optional<Book> oldBook = bookRepository.findById(event.getBookId());
         oldBook.ifPresent(book -> {
@@ -46,12 +50,14 @@ public class BookEventsHandler {
     }
 
     @EventHandler
+    @TrackBookEvent(status = "DELETED")
     public void on(BookDeletedEvent event){
         Optional<Book> oldBook = bookRepository.findById(event.getId());
         oldBook.ifPresent(book -> bookRepository.delete((book)));
     }
 
     @EventHandler
+    @TrackBookEvent(status = "UPDATED")
     public void on(BookRollBackStatusEvent event){
         Optional<Book> oldBook = bookRepository.findById(event.getBookId());
         oldBook.ifPresent(book -> {

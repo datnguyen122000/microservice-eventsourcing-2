@@ -1,0 +1,12 @@
+docker compose up -d
+→ Khởi chạy các container/service trong compose.yml ở chế độ chạy nền (background).
+→ Không tự xóa data.
+Container được tạo ra từ Image.
+
+Discovery Server (Eureka) (Port 8761)
+Service Registry: Đăng ký và quản lý danh sách tất cả microservices đang chạy
+Service Discovery: Các service tự động tìm nhau qua tên logic thay vì hard-code IP/port
+Health Monitoring: Kiểm tra trạng thái sống/chết của services
+Load Balancing: Hỗ trợ client-side load balancing khi có nhiều instance
+
+Tất cả services đều đăng ký với Eureka qua config eureka.client.service-url.defaultZone
