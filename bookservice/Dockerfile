@@ -11,8 +11,8 @@ RUN mvn clean install -DskipTests
 WORKDIR /app/bookservice
 RUN mvn clean package -DskipTests
 
-# Staage 2: use OpenJDK for running
-FROM openjdk:21-jdk-slim
+# Stage 2: use Eclipse Temurin for running
+FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
 COPY --from=build /app/bookservice/target/*.jar bookservice.jar
 EXPOSE 9001

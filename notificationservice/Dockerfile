@@ -11,8 +11,8 @@ RUN mvn clean install -DskipTests
 WORKDIR /app/notificationservice
 RUN mvn clean package -DskipTests
 
-# Stage 2: use OpenJDK for running
-FROM openjdk:21-jdk-slim
+# Stage 2: use Eclipse Temurin for running
+FROM eclipse-temurin:17-jdk-alpine
 WORKDIR /app
 COPY --from=build /app/notificationservice/target/*.jar notificationservice.jar
 EXPOSE 9003
